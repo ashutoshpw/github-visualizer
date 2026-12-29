@@ -9,7 +9,7 @@
   color-scheme: dark;
   --line: #283239;
   --dim: #9caab5;
-  --green: #57e99c;
+  --accent: #57e99c;
 }
 body {
   margin: 0;
@@ -106,7 +106,7 @@ input {
 }
 form:focus-within,
 label:focus-within {
-  border-color: var(--green);
+  border-color: var(--accent);
 }
 form button {
   height: 28px;
@@ -120,9 +120,9 @@ label:hover {
   background: #263039;
 }
 button[aria-pressed='true'] {
-  color: var(--green);
-  background: #143529;
-  border-color: #246347;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #11171d);
+  border-color: color-mix(in srgb, var(--accent) 45%, #11171d);
 }
 .heading {
   margin: 32px 0 24px;
@@ -159,7 +159,7 @@ h1 i {
   height: 19px;
 }
 a:hover {
-  color: var(--green);
+  color: var(--accent);
 }
 #dates,
 small,
@@ -208,7 +208,11 @@ section {
 .scene {
   position: relative;
   background:
-    radial-gradient(ellipse at center, #15372c45, transparent 70%),
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--accent) 5%, transparent),
+      transparent 70%
+    ),
     radial-gradient(#25303990 0.85px, transparent 1px) 0 0/19px 19px,
     #0f151a;
 }
@@ -225,7 +229,7 @@ h2 {
   font-weight: 550;
 }
 b {
-  color: var(--green);
+  color: var(--accent);
   font-size: 24px;
   letter-spacing: -0.7px;
   margin-right: 3px;
@@ -268,7 +272,7 @@ h3 {
   color: #c5ced5;
 }
 h3 i {
-  color: var(--green);
+  color: var(--accent);
 }
 strong,
 small {
@@ -423,5 +427,61 @@ footer {
     border: 0;
     margin: 0;
     padding: 0;
+  }
+}
+.tools,
+#themes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tools {
+  margin-left: auto;
+}
+#themes {
+  gap: 2px;
+}
+#themes button {
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--swatch);
+  background-clip: content-box;
+  padding: 3px;
+}
+#themes button[aria-pressed='true'] {
+  border-color: var(--swatch);
+}
+#copy {
+  min-width: 145px;
+  justify-content: center;
+}
+@media (max-width: 850px) {
+  .heading {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+  .tools {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .profile {
+    max-width: calc(100% - 135px);
+  }
+}
+@media (max-width: 410px) {
+  #themes button {
+    width: 24px;
+    height: 24px;
+  }
+  #copy {
+    font-size: 12px;
+    padding: 0 7px;
+    min-width: 0;
   }
 }

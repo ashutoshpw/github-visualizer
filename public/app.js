@@ -1,5 +1,6 @@
+import { themes, themeName } from './themes.js'
 import { stats, weekday } from './stats.js'
-import { terrain, colors } from './terrain.js'
+import { terrain, recolor } from './terrain.js'
 const $ = (s) => document.querySelector(s)
 const number = (n) => n.toLocaleString('en-US')
 const date = (day, year = false) =>
@@ -17,10 +18,70 @@ const thisYear = new Date().getUTCFullYear()
 for (let y = thisYear; y >= 2008; y--) select.add(new Option(y, y))
 for (const i of document.querySelectorAll('i'))
   i.style.setProperty('--url', 'url(/icons/' + i.dataset.icon + '.svg)')
-for (const color of colors) {
-  const cell = document.createElement('em')
-  cell.style.background = color
-  $('#legend span').append(cell)
+let colors, theme, active
+for (const [name, palette] of Object.entries(themes)) {
+  const button = document.createElement('button')
+  button.title = name[0].toUpperCase() + name.slice(1)
+  button.ariaLabel = button.title
+  button.style.setProperty('--swatch', palette[3])
+  button.onclick = () => {
+    applyTheme(name)
+    localStorage.setItem('theme', name)
+    history.replaceState(null, '', '?' + parameters())
+  }
+  $('#themes').append(button)
+}
+function parameters() {
+  const p = new URLSearchParams({ user: active.user, theme })
+  if (active.year) p.set('year', active.year)
+  return p
+}
+function applyTheme(name) {
+  theme = themeName(name)
+  colors = themes[theme]
+  document.documentElement.style.setProperty('--accent', colors[3])
+  for (const button of $('#themes').children) {
+    button.ariaPressed = String(button.title.toLowerCase() === theme)
+  }
+  $('#legend span').replaceChildren()
+  for (const color of colors) {
+    const cell = document.createElement('em')
+    cell.style.background = color
+    $('#legend span').append(cell)
+  }
+  recolor(colors)
+  if (active)
+    for (const [i, cell] of Array.from($('#grid').children)
+      .filter((el) => el.tagName === 'EM')
+      .entries())
+      cell.style.background = colors[active.days[i].level]
+}
+let copied
+$('#copy').onclick = async () => {
+  const params = parameters()
+  const dashboard = location.origin + '/?' + params
+  params.set('format', 'svg')
+  const markdown =
+    '[![' +
+    active.user +
+    ' GitHub contributions](' +
+    location.origin +
+    '/api/calendar?' +
+    params +
+    ')](' +
+    dashboard +
+    ')'
+  try {
+    await navigator.clipboard.writeText(markdown)
+    putCopyLabel('Copied!')
+    clearTimeout(copied)
+    copied = setTimeout(() => putCopyLabel('Copy Markdown'), 1800)
+  } catch {
+    window.prompt('Copy this Markdown', markdown)
+  }
+}
+function putCopyLabel(text) {
+  $('#copy span').textContent = text
 }
 function tooltip(e, d) {
   const tip = $('#tooltip')
@@ -101,6 +162,7 @@ function render(user, days, year) {
   }
   streak('current', current, days.length - 1)
   streak('longest', longest, end)
+  active = { user, year, days }
   $('#dashboard').hidden = false
   calendar(days)
   terrain(days, tooltip)
@@ -122,7 +184,7 @@ async function load(user, year, save) {
     render(user, days, year)
     select.value = year
     input.value = ''
-    if (save) history.pushState(null, '', '?' + params)
+    if (save) history.pushState(null, '', '?' + parameters())
     status.hidden = true
   } catch (error) {
     if (controller.signal.aborted) return
@@ -132,6 +194,7 @@ async function load(user, year, save) {
 }
 function navigate() {
   const p = new URLSearchParams(location.search)
+  applyTheme(p.get('theme') || localStorage.getItem('theme'))
   load(p.get('user') || 'ashutoshpw', p.get('year') || '', false)
 }
 $('form').onsubmit = (e) => {

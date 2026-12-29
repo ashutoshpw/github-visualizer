@@ -1,6 +1,6 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { calendar } from './calendar.js'
+import handler from './api/calendar.js'
 
 const types = {
   html: 'text/html',
@@ -15,23 +15,8 @@ createServer(async (req, res) => {
     res.end(body)
   }
   try {
-    const { pathname, searchParams } = new URL(req.url, 'http://localhost')
-    if (pathname === '/api/calendar') {
-      const user = searchParams.get('user') || '',
-        year = searchParams.get('year') || ''
-      if (!/^[a-z0-9][a-z0-9-]{0,38}$/i.test(user))
-        return send(400, 'Enter a valid GitHub username.')
-      if (
-        year &&
-        (!/^\d{4}$/.test(year) ||
-          +year < 2008 ||
-          +year > new Date().getUTCFullYear())
-      )
-        return send(400, 'Invalid year.')
-      const days = await calendar(user, year)
-      if (!days) return send(404, 'No public calendar found for @' + user + '.')
-      return send(200, JSON.stringify(days), 'application/json')
-    }
+    const { pathname } = new URL(req.url, 'http://localhost')
+    if (pathname === '/api/calendar') return handler(req, res)
     let file = 'public' + (pathname === '/' ? '/index.html' : pathname)
     if (pathname === '/font.woff2')
       file =
@@ -48,7 +33,7 @@ createServer(async (req, res) => {
   } catch (error) {
     if (error.code === 'ENOENT') return send(404, 'Missing file')
     console.error(req.url, error)
-    send(502, 'Could not load the GitHub calendar. Please try again shortly.')
+    send(502, 'Could not serve this file.')
   }
 }).listen(Number(process.env.PORT || 4217), '127.0.0.1', () =>
   console.log('Commit Atlas running'),

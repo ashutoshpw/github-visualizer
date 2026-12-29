@@ -1,6 +1,10 @@
-import { weekday } from './stats.js'
-
-export const colors = ['#29363e', '#196847', '#21a264', '#41d985', '#95ffc1']
+import { project } from './projection.js'
+import { themes } from './themes.js'
+let colors = themes.emerald
+export function recolor(palette) {
+  colors = palette
+  draw()
+}
 const canvas = document.querySelector('canvas'),
   ctx = canvas.getContext('2d')
 const log = document.querySelector('#log'),
@@ -24,46 +28,16 @@ function draw() {
   canvas.width = w * r
   canvas.height = h * r
   ctx.scale(r, r)
-  const c = Math.cos(angle),
-    s = Math.sin(angle),
-    v = Math.sin(elevation)
-  const scale = log.ariaPressed === 'true' ? Math.log1p : Math.sqrt
-  const peak = Math.max(1, ...days.map((d) => d.count))
-  const offset = weekday(days[0])
-  const blocks = days
-    .map((day, i) => {
-      const x = Math.floor((i + offset) / 7),
-        y = weekday(day)
-      const height =
-        flat.ariaPressed === 'true'
-          ? 0
-          : (scale(day.count) / scale(peak)) * Math.cos(elevation) * 8
-      return { day, x: x * c - y * s, z: x * s + y * c, height: height + 0.23 }
-    })
-    .sort((a, b) => a.z - b.z)
-  const left = Math.min(...blocks.map((b) => b.x)) - 0.72,
-    right = Math.max(...blocks.map((b) => b.x)) + 0.72
-  const top = Math.min(...blocks.map((b) => b.z * v - b.height)) - 0.72,
-    bottom = Math.max(...blocks.map((b) => b.z * v)) + 0.72
-  const unit = Math.min(
-    (w * 0.93) / (right - left),
-    (h - 32) / (bottom - top),
-    w / 9,
-  )
+
   targets = []
-  for (const b of blocks) {
-    const x = w / 2 + (b.x - (left + right) / 2) * unit,
-      y = h / 2 - 5 + (b.z * v - (top + bottom) / 2) * unit
-    const a = unit * 0.46,
-      rise = b.height * unit
-    const points = [
-      [-a, -a],
-      [a, -a],
-      [a, a],
-      [-a, a],
-    ].map(([dx, dy]) => [x + dx * c - dy * s, y + (dx * s + dy * c) * v - rise])
+  for (const b of project(days, w, h, {
+    angle,
+    elevation,
+    log: log.ariaPressed === 'true',
+    flat: flat.ariaPressed === 'true',
+  })) {
     const path = new Path2D()
-    function face(vertices, shade) {
+    for (const { vertices, shade } of b.faces) {
       const shape = new Path2D()
       for (const p of vertices) shape.lineTo(...p)
       shape.closePath()
@@ -73,16 +47,6 @@ function draw() {
       ctx.fillStyle = 'rgba(0,12,17,' + shade + ')'
       ctx.fill(shape)
     }
-    for (let i = 0; i < 4; i++) {
-      const p = points[i],
-        q = points[(i + 1) % 4]
-      if (p[0] > q[0])
-        face(
-          [p, q, [q[0], q[1] + rise], [p[0], p[1] + rise]],
-          i % 2 ? 0.42 : 0.19,
-        )
-    }
-    face(points, 0)
     targets.push({ day: b.day, path })
   }
   ctx.resetTransform()

@@ -31,3 +31,20 @@ test('Sunday starts a new week and zero breaks streaks', () => {
     longest: 2,
   })
 })
+
+import { card } from './card.js'
+import { themes } from './public/themes.js'
+test('SVG card renders all themes, stats, and safe fallback', () => {
+  const days = [{ date: '2026-01-01', level: 4, count: 12 }]
+  for (const [name, colors] of Object.entries(themes)) {
+    const svg = card('octocat', days, name)
+    assert.ok(svg.includes(colors[3]))
+    assert.match(svg, /12 GitHub contributions/)
+    assert.match(svg, /<polygon/)
+    assert.doesNotMatch(svg, /NaN|Infinity|<script/)
+  }
+  assert.equal(
+    card('octocat', days, 'constructor'),
+    card('octocat', days, 'emerald'),
+  )
+})
