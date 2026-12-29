@@ -2,3 +2,4 @@ node_modules/
 public/icons/
 public/font.woff2
 .vercel/
+.env*
