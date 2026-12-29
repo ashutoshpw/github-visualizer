@@ -18,6 +18,10 @@ For example, this embeds the rolling calendar for ashutoshpw.
 
 Choose `emerald`, `ocean`, `violet`, `rose`, `amber`, or `ice`. Add `&year=2025` to both URLs for a specific year. The example image in this repository is a fixed snapshot.
 
+## Agent resources
+
+See the [service overview](https://commit-atlas.ashutosh.pw/llms.txt) and [agent skill](https://commit-atlas.ashutosh.pw/skill.md) for API and embed examples.
+
 ## Local development
 
 With Bun 1.4.3, run `bun install --frozen-lockfile` and `bun start`. Open http://127.0.0.1:4217. Set PORT to use another port. Run `bun test` for the test suite and `bun run build` to copy production fonts and icons.

@@ -19,3 +19,4 @@
 - [x] Migrate scripts, server, tests and production deployment to Bun.
 - [x] Update public links and verify one-hour headers and Vercel cache hits (run 52601210783). Cloudflare verification awaits DNS.
 - [x] Correct the Markdown generator, README and Cloudflare examples to use commit-atlas.ashutosh.pw.
+- [x] Publish the agent skill and service overview at /skill.md and /llms.txt.

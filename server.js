@@ -8,7 +8,7 @@ const server = Bun.serve({
     if (pathname === '/api/calendar' || pathname === '/api/calendar.svg')
       return handler.fetch(request)
     const file = pathname === '/' ? '/index.html' : pathname
-    if (/^\/(icons\/)?[a-z0-9-]+\.(js|html|css|svg|woff2)$/.test(file)) {
+    if (/^\/(icons\/)?[a-z0-9-]+\.(js|html|css|svg|woff2|md|txt)$/.test(file)) {
       const asset = Bun.file('public' + file)
       if (await asset.exists()) return new Response(asset)
     }

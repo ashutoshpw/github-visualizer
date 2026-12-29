@@ -1,0 +1,14 @@
+# Commit Atlas
+
+> Explore a public GitHub contribution calendar in 3D, embed it in a README, or retrieve daily counts as JSON. No API key is required.
+
+## Guides
+
+- [Agent skill](https://commit-atlas.ashutosh.pw/skill.md) explains how to build links and Markdown embeds.
+- [Source and documentation](https://github.com/ashutoshpw/github-visualizer) covers themes, deployment and caching.
+
+## Examples
+
+- [Interactive dashboard](https://commit-atlas.ashutosh.pw/?user=ashutoshpw&theme=violet) supports rotation, scaling and year selection.
+- [SVG card](https://commit-atlas.ashutosh.pw/api/calendar.svg?user=ashutoshpw&theme=violet) shows the graph and streak statistics.
+- [Calendar API](https://commit-atlas.ashutosh.pw/api/calendar?user=ashutoshpw) returns daily date, count and level values.
