@@ -12,4 +12,4 @@
 ## Production deployment
 - [x] Deploy via local CLI to akx-open and verify public dashboard, JSON and SVG responses.
 - [x] Add a production workflow for main using the deployed project ID.
-- [ ] Configure the repository secret and verify an Actions deployment.
+- [x] Configure the repository secret and verify an Actions deployment (run 52600702180).
