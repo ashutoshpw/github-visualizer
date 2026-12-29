@@ -1,5 +1,10 @@
 {
   "framework": null,
-  "buildCommand": "npm run build",
-  "outputDirectory": "public"
+  "bunVersion": "1.4.x",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/calendar.svg", "destination": "/api/calendar?format=svg" }
+  ]
 }

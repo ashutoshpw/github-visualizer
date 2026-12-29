@@ -25,10 +25,11 @@ jobs:
         uses: W3Dev/vercel-deploy@e8541a6bbd5de7a4beee5e6ce08846e2364a6c50
         with:
           environment: production
-          package_manager: npm
-          node_version: '26'
+          package_manager: bun
+          package_manager_version: '1.4.3'
+          install_command: bun install --frozen-lockfile
           vercel_cli_version: '68.9.0'
-          prebuild_script: npm test
+          prebuild_script: bun test
           vercel_org_id: team_XlKdoQLCLOaHFIGh0cZ5SJuv
           vercel_project_id: prj_SELWuVKVePIgwy4elO2z17L1CoFH
           vercel_token: ${{ secrets.VERCEL_TOKEN }}

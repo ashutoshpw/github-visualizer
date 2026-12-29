@@ -1,13 +1,13 @@
-import { copyFile, mkdir, readFile } from 'node:fs/promises'
-await mkdir('public/icons', { recursive: true })
-const html = await readFile('public/index.html', 'utf8')
+const html = await Bun.file('public/index.html').text()
 for (const [, name] of html.matchAll(/data-icon="([a-z0-9-]+)"/g)) {
-  await copyFile(
-    'node_modules/lucide-static/icons/' + name + '.svg',
+  await Bun.write(
     'public/icons/' + name + '.svg',
+    Bun.file('node_modules/lucide-static/icons/' + name + '.svg'),
   )
 }
-await copyFile(
-  'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
+await Bun.write(
   'public/font.woff2',
+  Bun.file(
+    'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
+  ),
 )

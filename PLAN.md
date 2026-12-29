@@ -13,3 +13,8 @@
 - [x] Deploy via local CLI to akx-open and verify public dashboard, JSON and SVG responses.
 - [x] Add a production workflow for main using the deployed project ID.
 - [x] Configure the repository secret and verify an Actions deployment (run 52600702180).
+
+## Bun and Cloudflare
+- [x] Check Vercel Bun support and Cloudflare cache eligibility.
+- [x] Migrate scripts, server, tests and production deployment to Bun.
+- [ ] Update public links and verify one-hour caching on production.
