@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Commit Atlas</title>
+  <link rel="icon" href="/logo.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap row">
+      <a href="/" class="brand"
+        ><img src="/logo.svg" width="36" alt="" />Commit Atlas</a
+      >
+      <form>
+        <i data-icon="search"></i
+        ><input
+          aria-label="GitHub username"
+          placeholder="Search GitHub username"
+          required
+          maxlength="40"
+          autocapitalize="off"
+          spellcheck="false"
+        /><button aria-label="View profile">
+          <i data-icon="arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="status" role="status">Loading contributions…</p>
+    <div id="dashboard" hidden>
+      <div class="row heading">
+        <div class="profile">
+          <img id="avatar" alt="" width="50" height="50" />
+          <div>
+            <h1>
+              <a id="link" target="_blank" rel="noopener"
+                ><span id="username"></span><i data-icon="arrow-up-right"></i
+              ></a>
+            </h1>
+            <div id="dates"></div>
+          </div>
+        </div>
+        <label
+          ><i data-icon="calendar-days"></i
+          ><select aria-label="Contribution period">
+            <option value="">Last year</option></select
+          ><i data-icon="chevron-down"></i
+        ></label>
+      </div>
+      <section>
+        <div class="scene">
+          <div class="row toolbar">
+            <h2><b id="total"></b> contributions <span id="average"></span></h2>
+            <div class="actions">
+              <button id="log" aria-pressed="false">
+                <i data-icon="chart-no-axes-column-increasing"></i>Log scale
+              </button>
+              <button id="flat" aria-pressed="false">
+                <i data-icon="layers-2"></i>Flatten
+              </button>
+              <button id="reset" title="Reset view" aria-label="Reset view">
+                <i data-icon="rotate-ccw"></i>
+              </button>
+            </div>
+          </div>
+          <canvas
+            tabindex="0"
+            aria-label="3D contributions. Drag or use arrow keys to rotate. See calendar below for daily counts."
+          ></canvas>
+          <div class="hint"><i data-icon="rotate-3d"></i>Drag to rotate</div>
+        </div>
+        <div class="stats">
+          <div>
+            <h3>
+              <i data-icon="activity"></i><span id="weekLabel">This week</span>
+            </h3>
+            <strong id="week"></strong><small id="range"></small>
+          </div>
+          <div>
+            <h3><i data-icon="trophy"></i>Best day</h3>
+            <strong id="best"></strong><small id="bestDate"></small>
+          </div>
+          <div>
+            <h3>
+              <i data-icon="flame"></i
+              ><span id="currentLabel">Current streak</span>
+            </h3>
+            <strong id="current"></strong><small id="currentDates"></small>
+          </div>
+          <div>
+            <h3><i data-icon="zap"></i>Longest streak</h3>
+            <strong id="longest"></strong><small id="longestDates"></small>
+          </div>
+        </div>
+      </section>
+      <section class="calendar">
+        <div class="row">
+          <h2>Contribution calendar</h2>
+          <div id="legend">Less <span></span> More</div>
+        </div>
+        <div class="scroll"><div id="grid"></div></div>
+      </section>
+      <footer>Public GitHub data · Streaks cover the selected period.</footer>
+    </div>
+  </main>
+  <div id="tooltip" hidden></div>
+  <script type="module" src="/app.js"></script>
+</html>
