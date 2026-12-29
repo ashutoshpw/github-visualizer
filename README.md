@@ -6,14 +6,14 @@ Explore a public GitHub contribution calendar in 3D. Search for a username, pick
 
 ## Add it to your GitHub profile
 
-1. Open [Commit Atlas](https://commit-atlast.ashutosh.pw/).
+1. Open [Commit Atlas](https://commit-atlas.ashutosh.pw/).
 2. Select a profile and theme and click **Copy Markdown**.
 3. Paste the result into the profile repository's README. GitHub displays the SVG and clicking it opens the interactive dashboard. The card uses the default camera and square-root scale. GitHub's image cache may delay updates.
 
 For example, this embeds the rolling calendar for ashutoshpw.
 
 ```markdown
-[![ashutoshpw GitHub contributions](https://commit-atlast.ashutosh.pw/api/calendar.svg?user=ashutoshpw&theme=violet)](https://commit-atlast.ashutosh.pw/?user=ashutoshpw&theme=violet)
+[![ashutoshpw GitHub contributions](https://commit-atlas.ashutosh.pw/api/calendar.svg?user=ashutoshpw&theme=violet)](https://commit-atlas.ashutosh.pw/?user=ashutoshpw&theme=violet)
 ```
 
 Choose `emerald`, `ocean`, `violet`, `rose`, `amber`, or `ice`. Add `&year=2025` to both URLs for a specific year. The example image in this repository is a fixed snapshot.
@@ -36,11 +36,11 @@ Successful JSON and SVG responses set a one-hour TTL for browsers, Vercel and Cl
 When enabling the proxy, add a [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/create-dashboard/) for the extensionless endpoint so Cloudflare also caches JSON and legacy embeds.
 
 ```text
-(http.host eq "commit-atlast.ashutosh.pw" and http.request.uri.path eq "/api/calendar")
+(http.host eq "commit-atlas.ashutosh.pw" and http.request.uri.path eq "/api/calendar")
 ```
 
 Choose **Eligible for cache**, respect origin cache headers and keep the full query string in the cache key. The user, year, theme and format must remain distinct. To check the proxy, run the following command twice from the same location and look for `cf-cache-status: HIT` on the second request.
 
 ```sh
-curl -sS -D - -o /dev/null 'https://commit-atlast.ashutosh.pw/api/calendar?user=ashutoshpw'
+curl -sS -D - -o /dev/null 'https://commit-atlas.ashutosh.pw/api/calendar?user=ashutoshpw'
 ```

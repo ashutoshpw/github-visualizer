@@ -59,7 +59,7 @@ function applyTheme(name) {
 let copied
 $('#copy').onclick = async () => {
   const params = parameters()
-  const origin = 'https://commit-atlast.ashutosh.pw'
+  const origin = 'https://commit-atlas.ashutosh.pw'
   const dashboard = origin + '/?' + params
   const image = origin + '/api/calendar.svg?' + params
   const markdown = `[![${active.user} GitHub contributions](${image})](${dashboard})`
