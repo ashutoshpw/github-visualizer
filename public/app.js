@@ -59,18 +59,10 @@ function applyTheme(name) {
 let copied
 $('#copy').onclick = async () => {
   const params = parameters()
-  const dashboard = location.origin + '/?' + params
-  params.set('format', 'svg')
-  const markdown =
-    '[![' +
-    active.user +
-    ' GitHub contributions](' +
-    location.origin +
-    '/api/calendar?' +
-    params +
-    ')](' +
-    dashboard +
-    ')'
+  const origin = 'https://commit-atlast.ashutosh.pw'
+  const dashboard = origin + '/?' + params
+  const image = origin + '/api/calendar.svg?' + params
+  const markdown = `[![${active.user} GitHub contributions](${image})](${dashboard})`
   try {
     await navigator.clipboard.writeText(markdown)
     putCopyLabel('Copied!')
