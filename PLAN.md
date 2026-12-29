@@ -17,4 +17,4 @@
 ## Bun and Cloudflare
 - [x] Check Vercel Bun support and Cloudflare cache eligibility.
 - [x] Migrate scripts, server, tests and production deployment to Bun.
-- [ ] Update public links and verify one-hour caching on production.
+- [x] Update public links and verify one-hour headers and Vercel cache hits (run 52601210783). Cloudflare verification awaits DNS.
